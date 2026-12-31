@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡行囊 PackBalance · 多箱行李重量平衡台</title>
+<meta name="description" content="纯本地离线行李工具：托运/登机/随身多箱限额实时算，超重一键给出挪箱方案，锂电池液体利器错放拦截，回程购物预留额度。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="logo" aria-hidden="true">衡</div>
+  <div>
+    <h1>衡行囊 <span>PackBalance</span></h1>
+    <p>出发前把每个箱子称明白：哪箱超重、往哪箱挪、什么不能托运/登机、回程还能买多少，一页算清。数据只存本机。</p>
+  </div>
+</header>
+<main>
+  <section class="card" aria-label="行程">
+    <div class="grid2">
+      <label>行程名称<input id="mTitle" maxlength="60" placeholder="如：杭州四日游"></label>
+      <label>回程购物预留（kg，计入托运箱）<input id="mReserve" type="number" min="0" max="30" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="row wrap">
+      <button id="btnSample" class="ghost">载入虚构示例</button>
+      <button id="btnReset" class="ghost danger">清空重开</button>
+      <span class="hint">重量为估算，请以机场秤与所乘航司规定为准；限额请按你的机票填写。</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="总览">
+    <div class="stats" id="stats"></div>
+    <p id="verdict" class="verdict" role="status"></p>
+    <div id="warnings"></div>
+    <div class="row wrap">
+      <button id="btnRebalance" class="primary">一键挪箱方案（解超重）</button>
+      <span class="hint" id="rebalanceHint">遵守禁带规则：锂电池不托运、液体&gt;100ml与利器不登机、贵重不托运。</span>
+    </div>
+    <div id="moves"></div>
+  </section>
+
+  <section class="card" aria-label="箱子">
+    <h2>箱子与限额</h2>
+    <div id="bags"></div>
+    <div class="row wrap">
+      <button id="btnAddBag" class="ghost">+ 加一个箱子</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="添加物品">
+    <h2>添加物品</h2>
+    <div class="grid2">
+      <label>常用物品（自动填参考重量）<select id="fPreset"></select></label>
+      <label>物品名<input id="fName" maxlength="40" placeholder="如：羽绒服"></label>
+      <label>放进哪个箱<select id="fBag"></select></label>
+      <label>类别<select id="fTag"></select></label>
+      <label>数量<input id="fQty" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+      <label>单件重量（克）<input id="fWeight" type="number" min="1" max="60000" value="200" inputmode="numeric"></label>
+      <label>液体单瓶容量 ml（非液体填0）<input id="fMl" type="number" min="0" max="5000" value="0" inputmode="numeric"></label>
+    </div>
+    <div class="row wrap"><button id="btnAdd" class="primary">加入行李</button><span class="hint" id="addHint"></span></div>
+    <details>
+      <summary>批量粘贴导入（每行一件）</summary>
+      <label>格式：名称 数量 单重g，如「毛衣 2 450」；只写名称会用参考重量
+        <textarea id="paste" rows="4" placeholder="羽绒服 1 700&#10;T恤 3 150&#10;充电宝10000mAh"></textarea></label>
+      <div class="row wrap">
+        <label>导入到<select id="pasteBag"></select></label>
+        <button id="btnPaste" class="ghost">导入</button>
+        <span class="hint" id="pasteHint"></span>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-label="物品清单">
+    <h2>物品清单 <span class="hint">勾选=已装箱；可改箱、删除</span></h2>
+    <div id="items"></div>
+  </section>
+
+  <section class="card" aria-label="导出">
+    <h2>导出与分享</h2>
+    <div class="row wrap">
+      <button id="btnCopy" class="primary">复制清单（发给同行人）</button>
+      <button id="btnCsv" class="ghost">导出 CSV</button>
+      <button id="btnJson" class="ghost">备份 JSON</button>
+      <label class="filebtn">恢复 JSON<input id="fileJson" type="file" accept="application/json,.json" hidden></label>
+      <button id="btnPrint" class="ghost">打印清单</button>
+    </div>
+    <p class="hint" id="exportHint"></p>
+  </section>
+</main>
+<footer>衡行囊 PackBalance · 纯本地离线 PWA · <a href="https://github.com/jk1186439-dotcom/packbalance-studio">GitHub</a> · 禁带提醒为通用参考，请以航司与安检规定为准</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
